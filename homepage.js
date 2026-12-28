@@ -3,7 +3,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const videos = [...document.querySelectorAll('.media-preview video')];
 function updatePlayback() {
   videos.forEach((video) => {
-    if (reducedMotion.matches || document.hidden || video.closest("details:not([open])")) {
+    if (reducedMotion.matches || document.hidden) {
       video.pause();
       if (reducedMotion.matches) video.hidden = true;
       return;
@@ -21,7 +21,3 @@ videos.forEach((video) => {
 reducedMotion.addEventListener('change', updatePlayback);
 document.addEventListener('visibilitychange', updatePlayback);
 updatePlayback();
-
-document.querySelectorAll(".project-series").forEach((group) => {
-  group.addEventListener("toggle", updatePlayback);
-});
